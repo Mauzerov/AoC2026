@@ -3,4 +3,5 @@ fun main() {
     Day2Solution.print()
     Day3Solution.print()
     Day4Solution.print()
+    Day5Solution.print()
 }
