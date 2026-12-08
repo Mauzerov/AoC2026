@@ -11,6 +11,8 @@ object Day7Solution: Solution("input/day7") {
 
         class Between(id: String, val a: String, val b: String): RelativePosition(id)
 
+//        class InverseBetween(id: String, val a: String, val b: String): RelativePosition(id)
+
         override fun toString(): String {
             return this::class.memberProperties.joinToString(
                 prefix = "${this::class.simpleName}(",
@@ -25,21 +27,26 @@ object Day7Solution: Solution("input/day7") {
         readLines().map { line ->
             Regex("([A-Z]+) is at (\\d+),(\\d+)").find(line)?.let {
                 val (_, id, x, y) = it.groupValues
-                return@map RelativePosition.Exact(id, x.toInt(), y.toInt())
+                return@map listOf(RelativePosition.Exact(id, x.toInt(), y.toInt()))
             }
 
             Regex("([A-Z]+) is ([+-]\\d+),([+-]\\d+) from ([A-Z]+)").find(line)?.let {
                 val (_, id, dx, dy, from) = it.groupValues
-                return@map RelativePosition.Offset(id, dx.toInt(), dy.toInt(), from)
+                return@map listOf(
+                    RelativePosition.Offset(id, dx.toInt(), dy.toInt(), from),
+                    RelativePosition.Offset(from, -dx.toInt(), -dy.toInt(), id)
+                )
             }
 
             Regex("([A-Z]+) is between ([A-Z]+) and ([A-Z]+)").find(line)?.let {
                 val (_, id, a, b) = it.groupValues
-                return@map RelativePosition.Between(id, a, b)
+                return@map listOf(
+                    RelativePosition.Between(id, a, b)
+                )
             }
 
             throw IllegalStateException("Unable to parse position relative string.\n\"$line\"")
-        }
+        }.flatten().also { println(it.size) }
     }
 
     private val positions by lazy {
@@ -60,51 +67,51 @@ object Day7Solution: Solution("input/day7") {
             file.appendText("}")
         }
 
-        File("day7-2.dot").let { file ->
-            file.writeText("digraph {\n")
-            val nodesToCover = relativePositions.filter { it.id == "SHOVEL" }.toMutableList()
+//        File("day7-2.dot").let { file ->
+//            file.writeText("digraph {\n")
+//            val nodesToCover = relativePositions.filter { it.id == "SHOVEL" }.toMutableList()
+//
+//            while (nodesToCover.isNotEmpty()) {
+//                val it = nodesToCover.removeFirst()
+//                when (it) {
+//                    is RelativePosition.Exact -> {
+//                        file.appendText("${it.id} [label=\"${it.id}\" color=\"red\"]\n")
+//                    }
+//                    is RelativePosition.Between -> {
+//                        file.appendText("${it.id} [label=\"${it.id}\"]\n${it.id} -> ${it.a}\n${it.id} -> ${it.b}\n")
+//                        nodesToCover.addAll(relativePositions.filter { p -> p.id == it.a || p.id == it.b })
+//                    }
+//                    is RelativePosition.Offset -> {
+//                        file.appendText("${it.id} [label=\"${it.id}\"]\n${it.id} -> ${it.from}\n")
+//                        nodesToCover.addAll(relativePositions.filter { p -> p.id == it.from })
+//                    }
+//                }
+//            }
+//            file.appendText("}")
+//        }
 
-            while (nodesToCover.isNotEmpty()) {
-                val it = nodesToCover.removeFirst()
-                when (it) {
-                    is RelativePosition.Exact -> {
-                        file.appendText("${it.id} [label=\"${it.id}\" color=\"red\"]\n")
-                    }
-                    is RelativePosition.Between -> {
-                        file.appendText("${it.id} [label=\"${it.id}\"]\n${it.id} -> ${it.a}\n${it.id} -> ${it.b}\n")
-                        nodesToCover.addAll(relativePositions.filter { p -> p.id == it.a || p.id == it.b })
-                    }
-                    is RelativePosition.Offset -> {
-                        file.appendText("${it.id} [label=\"${it.id}\"]\n${it.id} -> ${it.from}\n")
-                        nodesToCover.addAll(relativePositions.filter { p -> p.id == it.from })
-                    }
-                }
-            }
-            file.appendText("}")
-        }
-
-        File("day7-4.dot").let { file ->
-            file.writeText("digraph {\n")
-            val nodesToCover = relativePositions.filter { it.id == "X" }.toMutableList()
-
-            while (nodesToCover.isNotEmpty()) {
-                val it = nodesToCover.removeFirst()
-                when (it) {
-                    is RelativePosition.Exact -> {
-                        file.appendText("${it.id} [label=\"${it.id}\" color=\"red\"]\n")
-                    }
-                    is RelativePosition.Between -> {
-                        file.appendText("${it.id} [label=\"${it.id}\"]\n${it.id} -> ${it.a}\n${it.id} -> ${it.b}\n")
-                        nodesToCover.addAll(relativePositions.filter { p -> p.id == it.a || p.id == it.b })
-                    }
-                    is RelativePosition.Offset -> {
-                        file.appendText("${it.id} [label=\"${it.id}\"]\n${it.id} -> ${it.from}\n")
-                        nodesToCover.addAll(relativePositions.filter { p -> p.id == it.from })
-                    }
-                }
-            }
-            file.appendText("}")
-        }
+//        File("day7-4.dot").let { file ->
+//            file.writeText("digraph {\n")
+//            val nodesToCover = relativePositions.filter { it.id == "X" }.toMutableList()
+//
+//            while (nodesToCover.isNotEmpty()) {
+//                val it = nodesToCover.removeFirst()
+//                when (it) {
+//                    is RelativePosition.Exact -> {
+//                        file.appendText("${it.id} [label=\"${it.id}\" color=\"red\"]\n")
+//                    }
+//                    is RelativePosition.Between -> {
+//                        file.appendText("${it.id} [label=\"${it.id}\"]\n${it.id} -> ${it.a}\n${it.id} -> ${it.b}\n")
+//                        nodesToCover.addAll(relativePositions.filter { p -> p.id == it.a || p.id == it.b })
+//                    }
+//                    is RelativePosition.Offset -> {
+//                        file.appendText("${it.id} [label=\"${it.id}\"]\n${it.id} -> ${it.from}\n")
+//                        nodesToCover.addAll(relativePositions.filter { p -> p.id == it.from })
+//                    }
+//                }
+//            }
+//            file.appendText("}")
+//        }
 
         mutableMapOf<String, Pair<Int, Int>>().also { positions ->
             // Fill The Map
@@ -117,7 +124,7 @@ object Day7Solution: Solution("input/day7") {
                 val position = try {
                     relativePositions.first {
                         (it is RelativePosition.Between && it.a in positions && it.b in positions) ||
-                                (it is RelativePosition.Offset && it.from in positions)
+                        (it is RelativePosition.Offset && it.from in positions)
                     }.also { relativePositions.remove(it) }
                 } catch (e: Exception) {
                     println(e)
