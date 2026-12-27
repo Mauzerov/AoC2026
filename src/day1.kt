@@ -1,4 +1,4 @@
-object Day1Solution: Solution("input/day1") {
+object Day1Solution: Solution<Int>("input/day1") {
 
     private var orderedInventory: List<Pair<Int, Int>> =
         readLines(String::toInt)

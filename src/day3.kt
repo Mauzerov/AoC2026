@@ -1,6 +1,6 @@
 import kotlin.getValue
 
-object Day3Solution: Solution("input/day3") {
+object Day3Solution: Solution<Int>("input/day3") {
     val forest by lazy { readLines() }
 
     data class Corner(

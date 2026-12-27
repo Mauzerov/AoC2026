@@ -1,4 +1,4 @@
-object Day6Solution : Solution("input/day6") {
+object Day6Solution : Solution<Int>("input/day6") {
 
     val connections by lazy {
         mutableMapOf<Int, MutableSet<Int>>().also { connection ->

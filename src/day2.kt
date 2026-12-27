@@ -1,14 +1,14 @@
-object Day2Solution: Solution("input/day2") {
+object Day2Solution: Solution<Int>("input/day2") {
 
-    private val sequence = "roygbv"
+    private const val SEQUENCE = "roygbv"
     private val program by lazy {
-        listOf(0) + readLines().first().map { sequence.indexOf(it) }
+        listOf(0) + readLines().first().map { SEQUENCE.indexOf(it) }
     }
 
     fun calculateDistance(path: List<Int>): Int {
         return path.zipWithNext { location, waypoint ->
-            if (location == waypoint) return@zipWithNext sequence.length
-            Math.floorMod((waypoint - location), sequence.length)
+            if (location == waypoint) return@zipWithNext SEQUENCE.length
+            Math.floorMod((waypoint - location), SEQUENCE.length)
         }.sum()
     }
 

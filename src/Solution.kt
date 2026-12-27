@@ -1,6 +1,6 @@
 import java.io.File
 
-abstract class Solution(
+abstract class Solution<T>(
     private val inputFileName: String
 ) {
     val inputFile: File = File(this.fileName())
@@ -13,9 +13,9 @@ abstract class Solution(
         return this.readLines { s -> s }
     }
 
-    abstract fun solvePart1(): Int
+    abstract fun solvePart1(): T
 
-    abstract fun solvePart2(): Int
+    abstract fun solvePart2(): T
 
     fun print(): Unit {
         println(this::class.simpleName)

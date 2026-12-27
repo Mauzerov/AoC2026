@@ -1,4 +1,4 @@
-object Day4Solution: Solution("input/day4") {
+object Day4Solution: Solution<Int>("input/day4") {
     private fun validBarcode(barcode: CharArray, length: Int): Boolean {
         val instruction = MutableList(length) { '?' }
 

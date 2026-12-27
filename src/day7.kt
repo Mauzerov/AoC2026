@@ -3,7 +3,7 @@ import kotlin.io.println
 import kotlin.reflect.full.declaredMemberProperties
 import kotlin.reflect.full.memberProperties
 
-object Day7Solution: Solution("input/day7") {
+object Day7Solution: Solution<Pair<Int, Int>>("input/day7") {
     sealed class RelativePosition(val id: String) {
         class Exact(id: String, val x: Int, val y: Int): RelativePosition(id)
 
@@ -152,16 +152,14 @@ object Day7Solution: Solution("input/day7") {
 
 //    override fun isTest(): Boolean = true
 
-    override fun solvePart1(): Int {
+    override fun solvePart1(): Pair<Int, Int> {
 //        relativePositions.forEach(::println)
 //        positions.forEach(::println)
 
-        println(positions["SHOVEL"])
-        return 0
-        TODO("Not yet implemented")
+        return positions["SHOVEL"]!!
     }
 
-    override fun solvePart2(): Int {
+    override fun solvePart2(): Pair<Int, Int> {
         println(positions["X"])
         TODO("Not yet implemented")
     }

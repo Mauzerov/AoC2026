@@ -1,4 +1,4 @@
-object Day5Solution: Solution("input/day5") {
+object Day5Solution: Solution<Int>("input/day5") {
     private val instructions by lazy {
         readLines().first().split(" ").map { it.drop(1).dropLast(1) }
     }
